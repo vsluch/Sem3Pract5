@@ -1,0 +1,59 @@
+﻿<Window x:Class="Sem3Pract5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Practice 5 - LINQ to XML Arrays Manager" 
+        Height="700" Width="1000">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="200"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Поиск числа:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="SearchTextBox" Width="100" Margin="0,0,10,0"/>
+
+            <Button Content="Все массивы" Click="ShowAll_Click" Margin="5,0"/>
+            <Button Content="Только четные" Click="ShowEvenArrays_Click" Margin="5,0"/>
+            <Button Content="Макс. сумма" Click="ShowMaxSum_Click" Margin="5,0"/>
+            <Button Content="Мин. элементов" Click="ShowMinCount_Click" Margin="5,0"/>
+
+            <Button Content="Добавить массив" Click="AddArray_Click" Margin="15,0,5,0"/>
+            <Button Content="Удалить выбранный" Click="DeleteArray_Click" Margin="5,0"/>
+
+            <Button Content="Сохранить в XML" Click="SaveToXml_Click" Margin="15,0,5,0" Background="LightGreen"/>
+            <Button Content="Загрузить из XML" Click="LoadFromXml_Click" Margin="5,0" Background="LightBlue"/>
+            <Button Content="Редактировать" Click="EditArray_Click" Margin="5,0"/>
+        </StackPanel>
+
+        <!-- Список массивов -->
+        <GroupBox Grid.Row="1" Header="Массивы целых чисел">
+            <ListView x:Name="ArraysListView">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Элементы" Width="300">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Кол-во" Width="60" DisplayMemberBinding="{Binding Count}"/>
+                        <GridViewColumn Header="Сумма" Width="60" DisplayMemberBinding="{Binding Sum}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+
+        <!-- XML содержимое -->
+        <GroupBox Grid.Row="2" Header="XML содержимое файла" Margin="0,10,0,0">
+            <TextBox x:Name="XmlTextBox" IsReadOnly="True" 
+                     FontFamily="Consolas" FontSize="10"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                     TextWrapping="NoWrap"/>
+        </GroupBox>
+    </Grid>
+</Window>
